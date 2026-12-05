@@ -1,0 +1,216 @@
+{
+ "code": "fossil",
+ "class": "TobFossil",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "skull",
+    "vertebra",
+    "rib",
+    "femur",
+    "tooth",
+    "claw",
+    "ammonite",
+    "leaf",
+    "fern",
+    "feather",
+    "trilobite",
+    "fish",
+    "shell",
+    "beetle"
+   ]
+  }
+ ],
+ "behaviors": [
+  {
+   "name": "GroundStorable",
+   "properties": {
+    "layout": "Quadrants",
+    "collisionBox": {
+     "x1": 0,
+     "y1": 0,
+     "z1": 0,
+     "x2": 1,
+     "y2": 0.125,
+     "z2": 1
+    }
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-skull": {
+   "base": "theseoldbones:item/fossil/skull"
+  },
+  "*-vertebra": {
+   "base": "theseoldbones:item/fossil/vertebra"
+  },
+  "*-rib": {
+   "base": "theseoldbones:item/fossil/rib"
+  },
+  "*-femur": {
+   "base": "theseoldbones:item/fossil/femur"
+  },
+  "*-tooth": {
+   "base": "theseoldbones:item/fossil/tooth"
+  },
+  "*-claw": {
+   "base": "theseoldbones:item/fossil/claw"
+  },
+  "*": {
+   "base": "theseoldbones:item/fossil/plate"
+  }
+ },
+ "texturesByType": {
+  "*-skull": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*-vertebra": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*-rib": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*-femur": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*-tooth": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*-claw": {
+   "bone": {
+    "base": "theseoldbones:block/fossilbone"
+   },
+   "dark": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  },
+  "*": {
+   "fossil": {
+    "base": "theseoldbones:item/fossil/{type}"
+   },
+   "stone": {
+    "base": "theseoldbones:item/fossil/stone"
+   }
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "maxstacksize": 16,
+ "materialDensity": 1800,
+ "attributes": {
+  "displaycaseable": true,
+  "shelvable": true,
+  "displayable": {
+   "shelf": {
+    "size": {
+     "width": 6,
+     "height": 3,
+     "length": 6
+    }
+   }
+  },
+  "onDisplayTransform": {
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 0.9
+  },
+  "onshelfTransform": {
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 0.8
+  },
+  "groundStorageTransform": {
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 0.9
+  },
+  "handbook": {
+   "groupBy": [
+    "fossil-*"
+   ]
+  }
+ },
+ "guiTransform": {
+  "rotation": {
+   "x": -30,
+   "y": 45,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.15,
+   "z": 0.5
+  },
+  "scale": 1.9
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.6
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -0.8,
+   "y": -0.3,
+   "z": -0.6
+  },
+  "rotation": {
+   "x": 0,
+   "y": 0,
+   "z": -40
+  },
+  "scale": 0.6
+ },
+ "fpHandTransform": {
+  "rotation": {
+   "x": 30,
+   "y": 20,
+   "z": 0
+  },
+  "scale": 1.4
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "bone": "theseoldbones:block/fossilbone",
+  "dark": "theseoldbones:item/fossil/stone"
+ },
+ "elements": [
+  {
+   "name": "r1",
+   "from": [
+    3,
+    0,
+    2
+   ],
+   "to": [
+    5,
+    1.5,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "r2",
+   "from": [
+    4,
+    0,
+    6.5
+   ],
+   "to": [
+    6,
+    1.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4.5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      4.5
+     ]
+    }
+   },
+   "rotationOrigin": [
+    5.0,
+    0.75,
+    8.75
+   ],
+   "rotationY": 20
+  },
+  {
+   "name": "r3",
+   "from": [
+    6,
+    0,
+    10
+   ],
+   "to": [
+    8,
+    1.5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   "rotationOrigin": [
+    7.0,
+    0.75,
+    12.0
+   ],
+   "rotationY": 40
+  }
+ ]
+}

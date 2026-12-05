@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "modid": "theseoldbones",
+  "name": "These Old Bones",
+  "authors": [
+    "Gecko"
+  ],
+  "description": "Fossil skeletons in the rock to chisel free on an anvil, rock-coloured geodes to crack open, forgotten pottery holding ancient seeds, and schematics for an amphora, an urn and a flower vase. Idea by Gecko; built with Claude (AI).",
+  "version": "1.0.0",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.0",
+    "survival": ""
+  }
+}

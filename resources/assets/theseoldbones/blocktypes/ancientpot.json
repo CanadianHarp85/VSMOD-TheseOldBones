@@ -1,0 +1,67 @@
+{
+ "code": "ancientpot",
+ "class": "TobAncientPot",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "theseoldbones:block/ancientpot"
+ },
+ "textures": {
+  "clay": {
+   "base": "theseoldbones:block/ancientpot"
+  },
+  "inside": {
+   "base": "theseoldbones:block/ancientpot-inside"
+  }
+ },
+ "blockmaterial": "Ceramic",
+ "replaceable": 500,
+ "resistance": 0.8,
+ "lightAbsorption": 0,
+ "maxStackSize": 4,
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "emitsideao": {
+  "all": false
+ },
+ "collisionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.75,
+  "z2": 0.875
+ },
+ "selectionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.75,
+  "z2": 0.875
+ },
+ "sounds": {
+  "walk": "game:walk/stone",
+  "break": "game:block/ceramicbreak",
+  "hit": "game:block/ceramichit",
+  "place": "game:block/ceramicplace"
+ },
+ "guiTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0.35,
+   "z": 0.5
+  },
+  "scale": 1.2
+ }
+}

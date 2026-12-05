@@ -1,0 +1,166 @@
+{
+ "code": "urn",
+ "class": "BlockGenericTypedContainer",
+ "entityclass": "GenericTypedContainer",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  },
+  {
+   "name": "Container"
+  },
+  {
+   "name": "UnstableFalling"
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "blue",
+    "fire",
+    "earthyorange"
+   ]
+  },
+  {
+   "code": "state",
+   "states": [
+    "fired"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "theseoldbones:block/clay/urn"
+ },
+ "textures": {
+  "ceramic": {
+   "base": "game:block/clay/hardened/{color}",
+   "overlays": [
+    "theseoldbones:block/clay/urn-overlay"
+   ]
+  },
+  "normal-ceramic": {
+   "base": "game:block/clay/hardened/{color}",
+   "overlays": [
+    "theseoldbones:block/clay/urn-overlay"
+   ]
+  }
+ },
+ "attributes": {
+  "partialAttachable": true,
+  "inventoryClassName": "chest",
+  "defaultType": "normal",
+  "types": [
+   "normal"
+  ],
+  "drop": {
+   "normal": true
+  },
+  "quantitySlots": {
+   "normal": 16
+  },
+  "dialogTitleLangCode": {
+   "normal": "theseoldbones:urncontents"
+  },
+  "storageType": {
+   "normal": 32
+  },
+  "retrieveOnly": {
+   "normal": false
+  },
+  "spoilSpeedMulByFoodCat": {
+   "normal": {
+    "vegetable": 0.7,
+    "grain": 0.45
+   }
+  },
+  "shape": {
+   "normal": "theseoldbones:block/clay/urn"
+  },
+  "variantByGroup": "color",
+  "variantByGroupInventory": "color",
+  "openSound": "game:sounds/block/vesselopen",
+  "closeSound": "game:sounds/block/vesselclose",
+  "handbook": {
+   "groupBy": [
+    "urn-*-{state}"
+   ]
+  }
+ },
+ "blockmaterial": "Ceramic",
+ "creativeinventoryStacks": [
+  {
+   "tabs": [
+    "general",
+    "almostmods"
+   ],
+   "stacks": [
+    {
+     "type": "block",
+     "code": "theseoldbones:urn-blue-fired",
+     "attributes": {
+      "type": "normal"
+     }
+    },
+    {
+     "type": "block",
+     "code": "theseoldbones:urn-fire-fired",
+     "attributes": {
+      "type": "normal"
+     }
+    },
+    {
+     "type": "block",
+     "code": "theseoldbones:urn-earthyorange-fired",
+     "attributes": {
+      "type": "normal"
+     }
+    }
+   ]
+  }
+ ],
+ "replaceable": 1000,
+ "resistance": 0.8,
+ "maxStackSize": 1,
+ "lightAbsorption": 0,
+ "sideAo": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sounds": {
+  "walk": "game:walk/stone",
+  "break": "game:block/ceramicbreak",
+  "hit": "game:block/ceramichit",
+  "place": "game:block/ceramicplace"
+ },
+ "collisionSelectionBox": {
+  "x1": 0.09375,
+  "y1": 0,
+  "z1": 0.09375,
+  "x2": 0.90625,
+  "y2": 0.90625,
+  "z2": 0.90625
+ },
+ "heldTpIdleAnimation": "holdunderarm",
+ "guiTransform": {
+  "scale": 1.25
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -1,
+   "y": -0.5,
+   "z": -0.5
+  },
+  "rotation": {
+   "x": 25,
+   "y": -20,
+   "z": -99
+  },
+  "scale": 0.56
+ }
+}

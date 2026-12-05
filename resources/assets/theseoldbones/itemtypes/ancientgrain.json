@@ -1,0 +1,119 @@
+{
+ "code": "ancientgrain",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "frigid",
+    "cold",
+    "cool",
+    "temperate",
+    "warm",
+    "hot"
+   ]
+  }
+ ],
+ "maxstacksize": 64,
+ "behaviors": [
+  {
+   "name": "GroundStorable",
+   "properties": {
+    "layout": "Quadrants",
+    "collisionBox": {
+     "x1": 0,
+     "y1": 0,
+     "z1": 0,
+     "x2": 1,
+     "y2": 0.125,
+     "z2": 1
+    }
+   }
+  }
+ ],
+ "shape": {
+  "base": "game:item/resource/crushed/normal"
+ },
+ "texture": {
+  "base": "theseoldbones:item/ancientgrain-{type}"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "attributes": {
+  "foodTags": [
+   "grain"
+  ],
+  "inContainerTexture": {
+   "base": "theseoldbones:item/ancientgrain-{type}"
+  },
+  "nutritionPropsWhenInMeal": {
+   "satiety": 240,
+   "foodcategory": "Grain"
+  },
+  "groundStorageTransform": {
+   "translation": {
+    "x": 0.025,
+    "y": -0.075,
+    "z": 0.025
+   },
+   "scale": 0.86
+  },
+  "handbook": {
+   "groupBy": [
+    "ancientgrain-*"
+   ]
+  }
+ },
+ "nutritionProps": {
+  "satiety": 60,
+  "foodcategory": "Grain"
+ },
+ "transitionableProps": [
+  {
+   "type": "Perish",
+   "freshHours": {
+    "avg": 2160
+   },
+   "transitionHours": {
+    "avg": 224
+   },
+   "transitionedStack": {
+    "type": "item",
+    "code": "game:rot"
+   },
+   "transitionRatio": 1
+  }
+ ],
+ "materialDensity": 600,
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -25,
+   "y": 45,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.1,
+   "z": 0.5
+  },
+  "scale": 2.6
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 3.6
+ }
+}

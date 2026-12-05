@@ -1,0 +1,164 @@
+{
+ "code": "vase",
+ "class": "Block",
+ "behaviors": [
+  {
+   "name": "GroundStorable",
+   "properties": {
+    "layout": "SingleCenter",
+    "collisionBox": {
+     "x1": 0.28125,
+     "y1": 0,
+     "z1": 0.28125,
+     "x2": 0.71875,
+     "y2": 0.75,
+     "z2": 0.71875
+    }
+   }
+  },
+  {
+   "name": "Unplaceable"
+  },
+  {
+   "name": "RightClickPickup"
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "blue",
+    "fire",
+    "red"
+   ]
+  },
+  {
+   "code": "state",
+   "states": [
+    "raw"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "theseoldbones:block/clay/vase-empty"
+ },
+ "textures": {
+  "ceramic": {
+   "base": "game:block/clay/{color}clay"
+  },
+  "inside": {
+   "base": "game:block/clay/{color}clay"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "blockmaterial": "Ceramic",
+ "replaceable": 900,
+ "resistance": 1.5,
+ "lightAbsorption": 1,
+ "maxStackSize": 4,
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "emitsideao": {
+  "all": false
+ },
+ "sounds": {
+  "walk": "game:walk/stone",
+  "break": "game:block/ceramicbreak",
+  "hit": "game:block/ceramichit",
+  "place": "game:block/ceramicplace"
+ },
+ "attributes": {
+  "shelvable": true,
+  "handbook": {
+   "groupBy": [
+    "vase-*-{state}"
+   ]
+  }
+ },
+ "combustiblePropsByType": {
+  "vase-blue-raw": {
+   "meltingPoint": 600,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "theseoldbones:vase-blue-fired"
+   },
+   "requiresContainer": false
+  },
+  "vase-fire-raw": {
+   "meltingPoint": 600,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "theseoldbones:vase-fire-fired"
+   },
+   "requiresContainer": false
+  },
+  "vase-red-raw": {
+   "meltingPoint": 600,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "theseoldbones:vase-earthyorange-fired"
+   },
+   "requiresContainer": false
+  }
+ },
+ "collisionbox": {
+  "x1": 0.28125,
+  "y1": 0,
+  "z1": 0.28125,
+  "x2": 0.71875,
+  "y2": 0.75,
+  "z2": 0.71875
+ },
+ "selectionbox": {
+  "x1": 0.28125,
+  "y1": 0,
+  "z1": 0.28125,
+  "x2": 0.71875,
+  "y2": 0.75,
+  "z2": 0.71875
+ },
+ "guiTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0.375,
+   "z": 0.5
+  },
+  "scale": 1.6
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.4
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -1,
+   "y": -0.6,
+   "z": -0.6
+  },
+  "scale": 0.5
+ }
+}

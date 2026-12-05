@@ -1,0 +1,304 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "bone": "theseoldbones:block/fossilbone",
+  "dark": "theseoldbones:item/fossil/stone"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [
+    6,
+    0,
+    4
+   ],
+   "to": [
+    10,
+    3.5,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      4,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2",
+   "from": [
+    6.5,
+    0.5,
+    7
+   ],
+   "to": [
+    9.5,
+    3.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8,
+    0.5,
+    7
+   ],
+   "rotationX": -12
+  },
+  {
+   "name": "c3",
+   "from": [
+    7,
+    0.5,
+    10
+   ],
+   "to": [
+    9,
+    3,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2,
+      2.5
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8,
+    0.5,
+    10
+   ],
+   "rotationX": -28
+  },
+  {
+   "name": "tip",
+   "from": [
+    7.4,
+    1,
+    12.5
+   ],
+   "to": [
+    8.6,
+    2.5,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      1.1999999999999993,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2.0,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      1.1999999999999993,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      2.0,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      1.1999999999999993,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#bone",
+     "uv": [
+      0,
+      0,
+      1.1999999999999993,
+      2.0
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8,
+    1,
+    12.5
+   ],
+   "rotationX": -45
+  }
+ ]
+}

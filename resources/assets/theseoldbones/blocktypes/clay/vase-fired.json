@@ -1,0 +1,143 @@
+{
+ "code": "vase",
+ "class": "BlockPlantContainer",
+ "entityClass": "PlantContainer",
+ "behaviors": [
+  {
+   "name": "UnstableFalling",
+   "properties": {
+    "attachmentArea": {
+     "x1": 6,
+     "y1": 0,
+     "z1": 6,
+     "x2": 9,
+     "y2": 0,
+     "z2": 9
+    }
+   }
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "blue",
+    "fire",
+    "earthyorange"
+   ]
+  },
+  {
+   "code": "state",
+   "states": [
+    "fired"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "theseoldbones:block/clay/vase-empty"
+ },
+ "textures": {
+  "ceramic": {
+   "base": "game:block/clay/hardened/{color}",
+   "overlays": [
+    "theseoldbones:block/clay/vase-overlay"
+   ]
+  },
+  "inside": {
+   "base": "theseoldbones:block/ancientpot-inside"
+  },
+  "soil": {
+   "base": "theseoldbones:block/clay/vase-water"
+  }
+ },
+ "attributes": {
+  "sitHeight": 0.75,
+  "plantContainerSize": "small",
+  "filledShape": {
+   "base": "theseoldbones:block/clay/vase-filled"
+  },
+  "fillHeight": 0.5,
+  "allowOverlays": false,
+  "shelvable": true,
+  "displayable": {
+   "shelf": {
+    "size": {
+     "width": 7,
+     "height": 12,
+     "length": 7
+    }
+   }
+  },
+  "handbook": {
+   "groupBy": [
+    "vase-*-{state}"
+   ]
+  }
+ },
+ "doNotRenderAtLod2": true,
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "blockmaterial": "Ceramic",
+ "replaceable": 900,
+ "resistance": 1.5,
+ "lightAbsorption": 1,
+ "maxStackSize": 8,
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "emitsideao": {
+  "all": false
+ },
+ "sounds": {
+  "walk": "game:walk/stone",
+  "break": "game:block/ceramicbreak",
+  "hit": "game:block/ceramichit",
+  "place": "game:block/ceramicplace"
+ },
+ "collisionbox": {
+  "x1": 0.28125,
+  "y1": 0,
+  "z1": 0.28125,
+  "x2": 0.71875,
+  "y2": 0.75,
+  "z2": 0.71875
+ },
+ "selectionbox": {
+  "x1": 0.28125,
+  "y1": 0,
+  "z1": 0.28125,
+  "x2": 0.71875,
+  "y2": 0.75,
+  "z2": 0.71875
+ },
+ "guiTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0.4,
+   "z": 0.5
+  },
+  "scale": 1.6
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -1.25,
+   "y": -0.56,
+   "z": -1.16
+  },
+  "rotation": {
+   "x": -111,
+   "y": 65,
+   "z": -95
+  },
+  "scale": 0.45
+ }
+}

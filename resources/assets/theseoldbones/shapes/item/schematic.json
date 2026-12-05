@@ -1,0 +1,217 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "paper": "theseoldbones:item/schematic-amphora",
+  "cord": "theseoldbones:item/schematic-cord"
+ },
+ "elements": [
+  {
+   "name": "sheet",
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    0.5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "name": "roll",
+   "from": [
+    2,
+    0,
+    12
+   ],
+   "to": [
+    14,
+    2,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "cord",
+   "from": [
+    7.5,
+    0,
+    11.8
+   ],
+   "to": [
+    8.5,
+    2.2,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      1.0,
+      2.2
+     ]
+    },
+    "east": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      2.3999999999999986,
+      2.2
+     ]
+    },
+    "south": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      1.0,
+      2.2
+     ]
+    },
+    "west": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      2.3999999999999986,
+      2.2
+     ]
+    },
+    "up": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      1.0,
+      2.3999999999999986
+     ]
+    },
+    "down": {
+     "texture": "#cord",
+     "uv": [
+      0,
+      0,
+      1.0,
+      2.3999999999999986
+     ]
+    }
+   }
+  }
+ ]
+}

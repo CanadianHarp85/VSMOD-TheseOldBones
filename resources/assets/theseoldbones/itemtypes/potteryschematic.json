@@ -1,0 +1,72 @@
+{
+ "code": "potteryschematic",
+ "class": "TobSchematic",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "amphora",
+    "urn",
+    "vase"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "theseoldbones:item/schematic"
+ },
+ "textures": {
+  "paper": {
+   "base": "theseoldbones:item/schematic-{type}"
+  },
+  "cord": {
+   "base": "theseoldbones:item/schematic-cord"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "maxstacksize": 1,
+ "attributes": {
+  "displaycaseable": true,
+  "shelvable": true,
+  "handbook": {
+   "groupBy": [
+    "potteryschematic-*"
+   ]
+  }
+ },
+ "guiTransform": {
+  "rotation": {
+   "x": -40,
+   "y": 30,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.1,
+   "z": 0.5
+  },
+  "scale": 1.6
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.5
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -0.8,
+   "y": -0.3,
+   "z": -0.6
+  },
+  "scale": 0.6
+ }
+}

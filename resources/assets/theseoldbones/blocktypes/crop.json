@@ -1,0 +1,231 @@
+{
+ "code": "crop",
+ "class": "BlockCrop",
+ "behaviors": [
+  {
+   "name": "Unstable"
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "frigid",
+    "cold",
+    "cool",
+    "temperate",
+    "warm",
+    "hot"
+   ]
+  },
+  {
+   "code": "stage",
+   "states": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  }
+ ],
+ "creativeinventory": {
+  "general": [
+   ""
+  ]
+ },
+ "renderpass": "OpaqueNoCull",
+ "shape": {
+  "base": "game:block/plant/crop/default*"
+ },
+ "blockmaterial": "Plant",
+ "textures": {
+  "crop": {
+   "base": "theseoldbones:block/crop/{type}/normal{stage}"
+  }
+ },
+ "attributesByType": {
+  "crop-frigid-*": {
+   "thriveMin": -10,
+   "thriveMax": 4,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  },
+  "crop-cold-*": {
+   "thriveMin": 0,
+   "thriveMax": 10,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  },
+  "crop-cool-*": {
+   "thriveMin": 6,
+   "thriveMax": 16,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  },
+  "crop-temperate-*": {
+   "thriveMin": 12,
+   "thriveMax": 22,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  },
+  "crop-warm-*": {
+   "thriveMin": 18,
+   "thriveMax": 30,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  },
+  "crop-hot-*": {
+   "thriveMin": 26,
+   "thriveMax": 40,
+   "sitHeight": 0.55,
+   "tickGrowthProbability": 0.05,
+   "foodTags": [
+    "nibbleCrop"
+   ],
+   "handbook": {
+    "include": true
+   }
+  }
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "replaceable": 3000,
+ "lightAbsorption": 0,
+ "resistance": 0.5,
+ "sounds": {
+  "place": "game:block/plant",
+  "break": "game:block/plant",
+  "hit": "game:block/plant"
+ },
+ "rainPermeable": false,
+ "dropsByType": {
+  "*-7": [
+   {
+    "type": "item",
+    "code": "theseoldbones:ancientseeds-{type}",
+    "quantity": {
+     "avg": 1.3
+    }
+   },
+   {
+    "type": "item",
+    "code": "theseoldbones:ancientgrain-{type}",
+    "quantity": {
+     "avg": 3,
+     "var": 0.5
+    }
+   }
+  ],
+  "*": [
+   {
+    "type": "item",
+    "code": "theseoldbones:ancientseeds-{type}",
+    "quantity": {
+     "avg": 0.7
+    }
+   }
+  ]
+ },
+ "cropPropsByType": {
+  "crop-frigid-*": {
+   "requiredNutrient": "K",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": -30,
+   "heatDamageAbove": 22
+  },
+  "crop-cold-*": {
+   "requiredNutrient": "P",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": -20,
+   "heatDamageAbove": 28
+  },
+  "crop-cool-*": {
+   "requiredNutrient": "N",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": -12,
+   "heatDamageAbove": 32
+  },
+  "crop-temperate-*": {
+   "requiredNutrient": "K",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": -6,
+   "heatDamageAbove": 36
+  },
+  "crop-warm-*": {
+   "requiredNutrient": "P",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": 0,
+   "heatDamageAbove": 42
+  },
+  "crop-hot-*": {
+   "requiredNutrient": "N",
+   "nutrientConsumption": 35,
+   "growthStages": 7,
+   "totalGrowthMonths": 1.6,
+   "coldDamageBelow": 8,
+   "heatDamageAbove": 50
+  }
+ },
+ "collisionbox": null,
+ "selectionbox": {
+  "x1": 0.0625,
+  "y1": 0,
+  "z1": 0.0625,
+  "x2": 0.9375,
+  "y2": 0.4,
+  "z2": 0.9375
+ },
+ "materialDensity": 200,
+ "combustibleProps": {
+  "burnTemperature": 600,
+  "burnDuration": 10
+ },
+ "frostable": true
+}
