@@ -1,0 +1,100 @@
+{
+ "maxstacksize": 1,
+ "creativeinventory": {
+  "general": [
+   ""
+  ]
+ },
+ "shape": {
+  "base": "theseoldbones:item/fossil/plate"
+ },
+ "textures": {
+  "fossil": {
+   "base": "theseoldbones:block/fossilbone"
+  },
+  "stone": {
+   "base": "theseoldbones:block/fossilbone"
+  }
+ },
+ "behaviors": [
+  {
+   "name": "GroundStorable",
+   "properties": {
+    "layout": "SingleCenter"
+   }
+  }
+ ],
+ "attributes": {
+  "displaycaseable": true,
+  "shelvable": true,
+  "groundStorageTransform": {
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 1
+  }
+ },
+ "guiTransform": {
+  "rotation": {
+   "x": -20,
+   "y": 45,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.3,
+   "z": 0.5
+  },
+  "scale": 1.6
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.2
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -0.9,
+   "y": -0.4,
+   "z": -0.6
+  },
+  "scale": 0.7
+ },
+ "fpHandTransform": {
+  "rotation": {
+   "x": 10,
+   "y": 30,
+   "z": 0
+  },
+  "scale": 1.6
+ },
+ "code": "fossilreplica",
+ "class": "TobFossilReplica",
+ "variantgroups": [
+  {
+   "code": "state",
+   "states": [
+    "raw",
+    "fired"
+   ]
+  }
+ ],
+ "combustiblePropsByType": {
+  "*-raw": {
+   "meltingPoint": 400,
+   "meltingDuration": 40,
+   "smeltedRatio": 1,
+   "smeltingType": "cook",
+   "smeltedStack": {
+    "type": "item",
+    "code": "theseoldbones:fossilreplica-fired"
+   },
+   "requiresContainer": false
+  }
+ }
+}

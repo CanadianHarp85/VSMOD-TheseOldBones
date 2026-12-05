@@ -3,16 +3,27 @@
 A Vintage Story mod (1.22.x) by **Gecko** (CanadianHarp85), built with Claude (AI).
 
 ## What it adds
-- **Fossil skeletons** – deep in the rock (mostly sedimentary layers) you can find fossil-bearing rock laid out in the shape of an ancient beast. Mining a block gives a **fossil chunk**.
-- **Chiselling fossils free** – put a fossil chunk on an anvil and right-click it with a chisel. Each strike chips rock away, like knocking slag off an iron bloom. Hit the bone and the fossil gets chipped. When the rock is gone you get a skull, vertebra, rib, femur, tooth or claw, graded *Pristine*, *Fine* or *Chipped*.
-- **Geodes** – breaking rock sometimes drops a geode in the colour of that rock (1% in sedimentary rock, 0.4% elsewhere). Place it and right-click it with a hammer to crack it open: ammonite, leaf, fern, feather, trilobite, fish, shell, beetle in amber, or some clear quartz.
-- **Forgotten pottery** – old pots buried a few blocks under the surface (and sometimes beside skeletons). Smash them for **ancient seeds** and sometimes a **pottery schematic**.
-- **Ancient crops** – six crops, each thriving (growing 60% faster) in its own temperature band, from frigid to hot. *Names and details are placeholders until Gecko designs them.*
-- **Pottery schematics** – right-click to study one and unlock its clay forming pattern: **amphora** (holds 20 L of liquid), **urn** (16-slot storage that keeps grain and vegetables fresher), and a **vase** that holds and shows off a flower.
-- Fossils can go on shelves, in display cases, or on the ground.
-- Everything is in the shared **AlmostMods** creative tab.
+- **Buried dinosaur skeletons** – a large **raptor** lies buried in the rock of temperate plains, between heights 40 and 90. Its bones run through a group of *fossil-bearing rock* blocks that look like ordinary stone.
+- **Chisel them out** – right-click a fossil block with a chisel, where it lies or after carrying it home and putting it on an anvil. The rock comes away in layers; near the bone the chisel bites smaller, so you carve around it. Strike the bone itself and it chips. Each of the 12 parts (skull, neck, spine, ribcage, hips, tail, both arms, legs and feet) has one block that releases the part; the others give bone, and some hide a beetle in amber. A few parts of each skeleton may have weathered away.
+- **Skeleton mount** – craft it (2 bones over 3 polished rock), place it, and right-click it with parts: each snaps into place on the full-size skeleton. Sneak + right-click with an empty hand takes the last one back.
+- **Missing bones** – once no more than 5 are missing, hold paper and charcoal (one in each hand) and right-click the mount to sketch a missing bone. Craft the sketch with 4 clay and bake the raw clay bone in a firepit; the clay bone stands in for the real one. Holding a real bone also teaches you its shape, so you can clay form a copy of it any time.
+- **Panning** – sand, gravel and bony soil can give a fossil shell, tooth or claw. Hold one with paper in your other hand and right-click to sense the nearest buried skeleton.
+- **Geodes** – breaking rock sometimes drops a geode in that rock's colour. Place it and right-click with a hammer for an ammonite, leaf, fern, feather, trilobite, fish, shell, beetle in amber or some quartz.
+- **Forgotten pottery** – old pots buried just under the surface hold ancient seeds and sometimes a pottery schematic.
+- **Ancient crops** – six crops, each growing faster in its own temperature band (names are placeholders).
+- **Pottery schematics** – unlock clay forming for an **amphora** (20 L of liquid), an **urn** (16 slots, keeps grain and vegetables fresher) and a **vase** that holds a flower.
+- Everything is in the shared **AlmostMods** creative tab. In creative, `/tob spawn [species] [rock]` buries a whole skeleton in front of you and `/tob parts [species]` gives you every part.
 
-Settings are in `ModConfig/theseoldbones.json` (geode chances, skeleton and pot frequency, crop growth speeds, how much rock may remain when a fossil counts as freed).
+Settings are in `ModConfig/theseoldbones.json`.
+
+## Adding a dinosaur
+Species are data, not code. A species is one file, `assets/<your mod>/config/skeletons/<name>.json` (any mod's domain works), with:
+- `name`, `displayName`
+- `spawn`: `chancePerChunk`, `minY`, `maxY`, `minTemp`, `maxTemp` (°C), `minRain`, `maxRain`, `minForest`, `maxForest` (0..1), `maxMissingParts`
+- `size` [x, y, z] in 2-pixel voxels (8 per block, multiples of 8), `parts` (list of part names), `rle` (the voxel grid, run-length encoded: `<count><char>`, `.` = empty, `a` = first part, `b` = second …; index = (y*sizeZ + z)*sizeX + x, head pointing +x)
+- `keys`: for each part, the [x, y, z] block cell that releases it
+
+`tools/gen_raptor.py` builds the raptor from simple bone shapes (capsules and spheres) and writes the file, the clay forming recipes for its parts and a preview picture; copy it to make a new species. Add lang entries `theseoldbones:species-<name>` and `theseoldbones:part-<part>` for nice names.
 
 ## Building
 `build.ps1` (Windows) builds against your Vintage Story install (`%APPDATA%/Vintagestory`, override with `-p:VSDir=...`) and packs `dist/TheseOldBones_<version>.zip`.

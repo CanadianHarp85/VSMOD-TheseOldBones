@@ -5,19 +5,15 @@
   {
    "code": "type",
    "states": [
-    "skull",
-    "vertebra",
-    "rib",
-    "femur",
     "tooth",
     "claw",
+    "shell",
     "ammonite",
     "leaf",
     "fern",
     "feather",
     "trilobite",
     "fish",
-    "shell",
     "beetle"
    ]
   }
@@ -39,18 +35,6 @@
   }
  ],
  "shapeByType": {
-  "*-skull": {
-   "base": "theseoldbones:item/fossil/skull"
-  },
-  "*-vertebra": {
-   "base": "theseoldbones:item/fossil/vertebra"
-  },
-  "*-rib": {
-   "base": "theseoldbones:item/fossil/rib"
-  },
-  "*-femur": {
-   "base": "theseoldbones:item/fossil/femur"
-  },
   "*-tooth": {
    "base": "theseoldbones:item/fossil/tooth"
   },
@@ -62,38 +46,6 @@
   }
  },
  "texturesByType": {
-  "*-skull": {
-   "bone": {
-    "base": "theseoldbones:block/fossilbone"
-   },
-   "dark": {
-    "base": "theseoldbones:item/fossil/stone"
-   }
-  },
-  "*-vertebra": {
-   "bone": {
-    "base": "theseoldbones:block/fossilbone"
-   },
-   "dark": {
-    "base": "theseoldbones:item/fossil/stone"
-   }
-  },
-  "*-rib": {
-   "bone": {
-    "base": "theseoldbones:block/fossilbone"
-   },
-   "dark": {
-    "base": "theseoldbones:item/fossil/stone"
-   }
-  },
-  "*-femur": {
-   "bone": {
-    "base": "theseoldbones:block/fossilbone"
-   },
-   "dark": {
-    "base": "theseoldbones:item/fossil/stone"
-   }
-  },
   "*-tooth": {
    "bone": {
     "base": "theseoldbones:block/fossilbone"
@@ -169,6 +121,12 @@
    "groupBy": [
     "fossil-*"
    ]
+  },
+  "prospectsByType": {
+   "*-tooth": true,
+   "*-claw": true,
+   "*-shell": true,
+   "*": false
   }
  },
  "guiTransform": {

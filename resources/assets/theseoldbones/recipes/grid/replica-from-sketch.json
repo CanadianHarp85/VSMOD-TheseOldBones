@@ -1,0 +1,20 @@
+{
+ "ingredientPattern": "S,C",
+ "width": 1,
+ "height": 2,
+ "ingredients": {
+  "S": {
+   "type": "item",
+   "code": "theseoldbones:fossilsketch"
+  },
+  "C": {
+   "type": "item",
+   "code": "game:clay-*",
+   "quantity": 4
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "theseoldbones:fossilreplica-raw"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "code": "fossilsketch",
+ "class": "TobFossilSketch",
+ "maxstacksize": 1,
+ "shape": {
+  "base": "theseoldbones:item/schematic"
+ },
+ "textures": {
+  "paper": {
+   "base": "theseoldbones:item/sketch"
+  },
+  "cord": {
+   "base": "theseoldbones:item/schematic-cord"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   ""
+  ]
+ },
+ "guiTransform": {
+  "rotation": {
+   "x": -40,
+   "y": 30,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.1,
+   "z": 0.5
+  },
+  "scale": 1.6
+ },
+ "groundTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.5
+ }
+}

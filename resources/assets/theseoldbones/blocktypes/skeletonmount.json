@@ -1,0 +1,97 @@
+{
+ "code": "skeletonmount",
+ "class": "TobSkeletonMount",
+ "entityClass": "TobSkeletonMount",
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "abstract/horizontalorientation"
+  }
+ ],
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "almostmods": [
+   "*-north"
+  ]
+ },
+ "shape": {
+  "base": "theseoldbones:block/skeletonmount",
+  "rotateYByType": {
+   "*-north": 0,
+   "*-east": 270,
+   "*-south": 180,
+   "*-west": 90
+  }
+ },
+ "textures": {
+  "plinth": {
+   "base": "game:block/stone/polishedrock/granite"
+  },
+  "wood": {
+   "base": "game:block/wood/debarked/oak"
+  },
+  "bone": {
+   "base": "theseoldbones:block/fossilbone"
+  },
+  "firedclay": {
+   "base": "game:block/clay/hardened/earthyorange"
+  },
+  "rawclay": {
+   "base": "game:block/clay/redclay"
+  }
+ },
+ "blockmaterial": "Stone",
+ "replaceable": 500,
+ "resistance": 2,
+ "lightAbsorption": 0,
+ "maxStackSize": 1,
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "emitsideao": {
+  "all": false
+ },
+ "collisionbox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.25,
+  "z2": 1
+ },
+ "selectionbox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.25,
+  "z2": 1
+ },
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/rock-hit-pickaxe",
+  "break": "game:block/rock-break-pickaxe",
+  "hit": "game:block/rock-hit-pickaxe"
+ },
+ "guiTransform": {
+  "origin": {
+   "x": 0.5,
+   "y": 0.1,
+   "z": 0.5
+  },
+  "scale": 1.2
+ }
+}

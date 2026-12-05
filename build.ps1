@@ -1,4 +1,4 @@
-# Builds the mod and packages it as dist/TheseOldBones_<version>.zip
+# Builds the mod and packages it as dist/TheseOldBones_m<version>_VS1.22.7.zip
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 dotnet build -c Release -o out
@@ -7,7 +7,7 @@ Remove-Item -Recurse -Force pkg -ErrorAction SilentlyContinue
 New-Item -ItemType Directory pkg, dist -Force | Out-Null
 Copy-Item -Recurse resources/* pkg/
 Copy-Item out/TheseOldBones.dll pkg/
-$zip = "dist/TheseOldBones_$version.zip"
+$zip = "dist/TheseOldBones_m$($version)_VS1.22.7.zip"
 Remove-Item $zip -ErrorAction SilentlyContinue
 Compress-Archive -Path pkg/* -DestinationPath $zip
 Write-Host "Built $zip"

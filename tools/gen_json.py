@@ -4,7 +4,7 @@ import json, os
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'resources')
 ROOT = os.path.join(BASE, 'assets', 'theseoldbones')
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 def W(rel, obj):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -16,42 +16,44 @@ ROCK_SOUNDS = {"walk": "game:walk/stone", "byTool": {"Pickaxe": {"hit": "game:bl
 CERAMIC_SOUNDS = {"walk": "game:walk/stone", "break": "game:block/ceramicbreak", "hit": "game:block/ceramichit", "place": "game:block/ceramicplace"}
 def T(x=0, y=0, z=0): return {"x": x, "y": y, "z": z}
 
-# ---------------------------------------------------------------- fossil rock (worldgen skeleton blocks)
-W('blocktypes/fossilrock.json', {
-    "code": "fossilrock",
+# ---------------------------------------------------------------- fossil bone blocks (buried skeletons)
+W('blocktypes/fossilbone.json', {
+    "code": "fossilbone",
+    "class": "TobFossilBone",
+    "entityClass": "TobFossilBone",
     "variantgroups": [{"code": "rock", "states": SED}],
     "creativeinventory": CREATIVE,
     "shape": {"base": "game:block/basic/cube"},
-    "drawtype": "cube",
-    "textures": {"all": {"base": "game:block/stone/rock/{rock}1", "overlays": ["theseoldbones:block/fossilrock-overlay"]}},
-    "replaceable": 90, "resistance": 8, "requiredMiningTier": 2, "fertility": 0,
-    "attributes": {"handbook": {"groupBy": ["fossilrock-*"]}},
+    "textures": {"all": {"base": "game:block/stone/rock/{rock}1"}, "rock": {"base": "game:block/stone/rock/{rock}1"},
+                 "bone": {"base": "theseoldbones:block/fossilbone"}, "amber": {"base": "theseoldbones:block/amber"}},
+    "attributes": {"handbook": {"groupBy": ["fossilbone-*"]}},
+    "blockmaterial": "Stone",
+    "replaceable": 90, "resistance": 6, "requiredMiningTier": 2, "lightAbsorption": 1, "maxStackSize": 4,
+    "sidesolid": {"all": False}, "sideopaque": {"all": False},
     "sounds": ROCK_SOUNDS,
-    "drops": [
-        {"type": "block", "code": "theseoldbones:fossilchunk-{rock}", "quantity": {"avg": 1}},
-        {"type": "item", "code": "game:stone-{rock}", "quantity": {"avg": 1.5, "var": 0.5}},
-    ],
+    "heldTpIdleAnimation": "holdbothhandslarge", "heldTpUseAnimation": "twohandplaceblock",
+    "tpHandTransform": {"translation": T(-1.2, -1.1, -0.8), "rotation": T(-2, 25, -78), "scale": 0.37},
 })
 
-# ---------------------------------------------------------------- fossil chunk (worked on an anvil with a chisel)
-W('blocktypes/fossilchunk.json', {
-    "code": "fossilchunk",
-    "class": "TobFossilChunk",
-    "entityClass": "TobFossilChunk",
-    "variantgroups": [{"code": "rock", "states": SED}],
-    "creativeinventory": CREATIVE,
-    "shape": {"base": "theseoldbones:block/fossilchunk"},
-    "textures": {"rock": {"base": "game:block/stone/rock/{rock}1"}, "bone": {"base": "theseoldbones:block/fossilbone"}},
-    "attributes": {"handbook": {"groupBy": ["fossilchunk-*"]}},
+# ---------------------------------------------------------------- skeleton mount (display)
+W('blocktypes/skeletonmount.json', {
+    "code": "skeletonmount",
+    "class": "TobSkeletonMount",
+    "entityClass": "TobSkeletonMount",
+    "behaviors": [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}],
+    "variantgroups": [{"code": "side", "loadFromProperties": "abstract/horizontalorientation"}],
+    "creativeinventory": {"general": ["*-north"], "almostmods": ["*-north"]},
+    "shape": {"base": "theseoldbones:block/skeletonmount", "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    "textures": {"plinth": {"base": "game:block/stone/polishedrock/granite"}, "wood": {"base": "game:block/wood/debarked/oak"},
+                 "bone": {"base": "theseoldbones:block/fossilbone"}, "firedclay": {"base": "game:block/clay/hardened/earthyorange"},
+                 "rawclay": {"base": "game:block/clay/redclay"}},
     "blockmaterial": "Stone",
-    "replaceable": 500, "resistance": 1.5, "lightAbsorption": 0, "maxStackSize": 8,
+    "replaceable": 500, "resistance": 2, "lightAbsorption": 0, "maxStackSize": 1,
     "sidesolid": {"all": False}, "sideopaque": {"all": False}, "emitsideao": {"all": False},
-    "collisionbox": {"x1": 0.125, "y1": 0, "z1": 0.125, "x2": 0.875, "y2": 0.625, "z2": 0.875},
-    "selectionbox": {"x1": 0.125, "y1": 0, "z1": 0.125, "x2": 0.875, "y2": 0.625, "z2": 0.875},
+    "collisionbox": {"x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1},
+    "selectionbox": {"x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1},
     "sounds": {"walk": "game:walk/stone", "place": "game:block/rock-hit-pickaxe", "break": "game:block/rock-break-pickaxe", "hit": "game:block/rock-hit-pickaxe"},
-    "guiTransform": {"origin": T(0.5, 0.3, 0.5), "scale": 1.4},
-    "tpHandTransform": {"translation": T(-0.9, -0.5, -0.6), "rotation": T(0, 0, -30), "scale": 0.6},
-    "groundTransform": {"origin": T(0.5, 0, 0.5), "scale": 2.5},
+    "guiTransform": {"origin": T(0.5, 0.1, 0.5), "scale": 1.2},
 })
 
 # ---------------------------------------------------------------- geode
@@ -91,8 +93,8 @@ W('blocktypes/ancientpot.json', {
 })
 
 # ---------------------------------------------------------------- fossils (items)
-BONES = ["skull", "vertebra", "rib", "femur", "tooth", "claw"]
-IMPRINTS = ["ammonite", "leaf", "fern", "feather", "trilobite", "fish", "shell", "beetle"]
+BONES = ["tooth", "claw"]
+IMPRINTS = ["shell", "ammonite", "leaf", "fern", "feather", "trilobite", "fish", "beetle"]
 shapeByType = {"*-" + b: {"base": "theseoldbones:item/fossil/" + b} for b in BONES}
 shapeByType["*"] = {"base": "theseoldbones:item/fossil/plate"}
 texturesByType = {"*-" + b: {"bone": {"base": "theseoldbones:block/fossilbone"}, "dark": {"base": "theseoldbones:item/fossil/stone"}} for b in BONES}
@@ -114,6 +116,7 @@ W('itemtypes/fossil.json', {
         "onshelfTransform": {"origin": T(0.5, 0, 0.5), "scale": 0.8},
         "groundStorageTransform": {"origin": T(0.5, 0, 0.5), "scale": 0.9},
         "handbook": {"groupBy": ["fossil-*"]},
+        "prospectsByType": {"*-tooth": True, "*-claw": True, "*-shell": True, "*": False},
     },
     "guiTransform": {"rotation": T(-30, 45, 0), "origin": T(0.5, 0.15, 0.5), "scale": 1.9},
     "groundTransform": {"origin": T(0.5, 0, 0.5), "scale": 2.6},
@@ -361,14 +364,64 @@ W('blocktypes/clay/vase-fired.json', {
     "tpHandTransform": {"translation": T(-1.25, -0.56, -1.16), "rotation": T(-111, 65, -95), "scale": 0.45},
 })
 
+# ---------------------------------------------------------------- skeleton parts, clay copies, sketches
+PART_ITEM_COMMON = {
+    "maxstacksize": 1,
+    "creativeinventory": {"general": [""]},
+    "shape": {"base": "theseoldbones:item/fossil/plate"},
+    "textures": {"fossil": {"base": "theseoldbones:block/fossilbone"}, "stone": {"base": "theseoldbones:block/fossilbone"}},
+    "behaviors": [{"name": "GroundStorable", "properties": {"layout": "SingleCenter"}}],
+    "attributes": {"displaycaseable": True, "shelvable": True, "groundStorageTransform": {"origin": T(0.5, 0, 0.5), "scale": 1}},
+    "guiTransform": {"rotation": T(-20, 45, 0), "origin": T(0.5, 0.3, 0.5), "scale": 1.6},
+    "groundTransform": {"origin": T(0.5, 0, 0.5), "scale": 2.2},
+    "tpHandTransform": {"translation": T(-0.9, -0.4, -0.6), "scale": 0.7},
+    "fpHandTransform": {"rotation": T(10, 30, 0), "scale": 1.6},
+}
+W('itemtypes/fossilpart.json', dict(PART_ITEM_COMMON, code="fossilpart", **{"class": "TobFossilPart"}))
+W('itemtypes/fossilreplica.json', dict(PART_ITEM_COMMON, code="fossilreplica", **{
+    "class": "TobFossilReplica",
+    "variantgroups": [{"code": "state", "states": ["raw", "fired"]}],
+    "combustiblePropsByType": {"*-raw": {"meltingPoint": 400, "meltingDuration": 40, "smeltedRatio": 1, "smeltingType": "cook",
+                                         "smeltedStack": {"type": "item", "code": "theseoldbones:fossilreplica-fired"}, "requiresContainer": False}},
+}))
+W('itemtypes/fossilsketch.json', {
+    "code": "fossilsketch", "class": "TobFossilSketch",
+    "maxstacksize": 1,
+    "shape": {"base": "theseoldbones:item/schematic"},
+    "textures": {"paper": {"base": "theseoldbones:item/sketch"}, "cord": {"base": "theseoldbones:item/schematic-cord"}},
+    "creativeinventory": {"general": [""]},
+    "guiTransform": {"rotation": T(-40, 30, 0), "origin": T(0.5, 0.1, 0.5), "scale": 1.6},
+    "groundTransform": {"origin": T(0.5, 0, 0.5), "scale": 2.5},
+})
+
+os.makedirs(os.path.join(ROOT, 'recipes', 'grid'), exist_ok=True)
+W('recipes/grid/replica-from-sketch.json', {
+    "ingredientPattern": "S,C", "width": 1, "height": 2,
+    "ingredients": {"S": {"type": "item", "code": "theseoldbones:fossilsketch"},
+                    "C": {"type": "item", "code": "game:clay-*", "quantity": 4}},
+    "output": {"type": "item", "code": "theseoldbones:fossilreplica-raw"},
+})
+W('recipes/grid/skeletonmount.json', {
+    "ingredientPattern": "B_B,PPP", "width": 3, "height": 2,
+    "ingredients": {"B": {"type": "item", "code": "game:bone"},
+                    "P": {"type": "block", "code": "game:rockpolished-*"}},
+    "output": {"type": "block", "code": "theseoldbones:skeletonmount-north"},
+})
+
+# panning: small fossils from sand, gravel and bony soil
+os.makedirs(os.path.join(ROOT, 'patches'), exist_ok=True)
+pan_patch = []
+for key, mul in (("@(sand|gravel|sandwavy)-.*", 1.0), ("@(bonysoil|bonysoil-.*)", 2.0)):
+    for code, ch in (("theseoldbones:fossil-shell", 0.02), ("theseoldbones:fossil-tooth", 0.015), ("theseoldbones:fossil-claw", 0.01)):
+        pan_patch.append({"op": "add", "path": "/attributes/panningDrops/" + key + "/-", "file": "game:blocktypes/wood/pan.json",
+                          "value": {"type": "item", "code": code, "chance": {"avg": ch * mul, "var": 0}}})
+W('patches/pan-fossils.json', pan_patch)
+
 # ---------------------------------------------------------------- lang
-FOSSIL_NAMES = {"skull": "Fossil skull", "vertebra": "Fossil vertebra", "rib": "Fossil rib", "femur": "Fossil femur",
-                "tooth": "Fossil tooth", "claw": "Fossil claw", "ammonite": "Ammonite fossil", "leaf": "Leaf fossil",
+FOSSIL_NAMES = {"tooth": "Fossil tooth", "claw": "Fossil claw", "ammonite": "Ammonite fossil", "leaf": "Leaf fossil",
                 "fern": "Fern fossil", "feather": "Feather fossil", "trilobite": "Trilobite fossil", "fish": "Fish fossil",
                 "shell": "Shell fossil", "beetle": "Beetle in amber"}
-FOSSIL_DESC = {"skull": "The skull of some great beast that walked here long before the rust.",
-               "vertebra": "One link of an ancient spine.", "rib": "A curved rib, still holding its shape after ages in stone.",
-               "femur": "A thigh bone longer than your arm.", "tooth": "A tooth made for tearing.",
+FOSSIL_DESC = {"tooth": "A tooth made for tearing.",
                "claw": "A hooked claw, sharp even now.", "ammonite": "A coiled shell from a sea that is long gone.",
                "leaf": "A leaf pressed into stone.", "fern": "The frond of an ancient fern.",
                "feather": "Every barb of this feather is still visible.", "trilobite": "A little armoured sea crawler.",
@@ -377,9 +430,19 @@ FOSSIL_DESC = {"skull": "The skull of some great beast that walked here long bef
 CROP_NAMES = {"frigid": "Frostspelt", "cold": "Tundra barley", "cool": "Mistgrain", "temperate": "Elder wheat", "warm": "Sunmillet", "hot": "Emberseed"}
 lang = {"game:tabname-almostmods": "AlmostMods"}
 for rock in SED:
-    lang["block-fossilrock-" + rock] = "Fossil-bearing %s" % rock
-    lang["block-fossilchunk-" + rock] = "Fossil chunk (%s)" % rock
+    lang["block-fossilbone-" + rock] = "Fossil-bearing %s" % rock
     lang["block-geode-" + rock] = "Geode (%s)" % rock
+for side in ("north", "east", "south", "west"):
+    lang["block-skeletonmount-" + side] = "Skeleton mount"
+lang["item-fossilpart"] = "Fossil bone"
+lang["item-fossilreplica-raw"] = "Raw clay bone"
+lang["item-fossilreplica-fired"] = "Clay bone"
+lang["item-fossilsketch"] = "Bone sketch"
+for k, v in {"raptor": "Raptor", "trex": "Tyrannosaur", "mosasaur": "Mosasaur", "plesiosaur": "Plesiosaur", "stegosaur": "Stegosaur", "triceratops": "Triceratops"}.items():
+    lang["species-" + k] = v
+for k, v in {"skull": "skull", "neck": "neck", "spine": "spine", "ribcage": "ribcage", "hips": "hips", "tail": "tail",
+             "arml": "left arm", "armr": "right arm", "legl": "left leg", "legr": "right leg", "footl": "left foot", "footr": "right foot"}.items():
+    lang["part-" + k] = v
 for k, v in FOSSIL_NAMES.items():
     lang["item-fossil-" + k] = v
     lang["fossil-desc-" + k] = v and FOSSIL_DESC[k]
@@ -397,12 +460,46 @@ for kind in POTTERY:
 lang.update({
     "urncontents": "Urn contents",
     "partially-worked": "Partially worked {0}",
-    "chunk-help": "Place it on an anvil, then right-click with a chisel to chip the rock away from the fossil. Careful: hitting the bone chips the fossil.",
-    "chunk-progress": "Rock left to remove: {0}",
+    "fossilbone-help": "Rock with old bones inside. Chisel it where you found it, or carry it home and chisel it on an anvil. The rock comes away in layers; slow down when bone starts to show.",
+    "fossilbone-progress": "Rock chiselled away: {0}%",
+    "error-chippedamber": "You cracked the amber!",
+    "msg-partfreed": "You freed the {0} of a {1}!",
+    "fossilpart-name": "{0} {1}",
+    "fossilpart-help": "Right-click a skeleton mount to put it in place. While you hold it you learn its shape and can clay form a copy.",
+    "replica-raw-name": "Raw clay {0} {1}",
+    "replica-fired-name": "Clay {0} {1}",
+    "replica-raw-help": "Bake it in a firepit to harden it.",
+    "replica-fired-help": "Can stand in for a missing bone on a skeleton mount.",
+    "sketch-name": "Sketch of a {0} {1}",
+    "sketch-help": "Craft it with clay to shape a copy of the bone, then bake it.",
+    "mount-help": "Place it, then right-click with fossil bones. Each one snaps into place on the full skeleton. Sneak + right-click with an empty hand takes the last bone back.",
+    "mount-empty": "No bones mounted yet",
+    "mount-status": "{0}: {1} of {2} bones",
+    "mount-missing": "Missing: {0}",
+    "blockhelp-mount-add": "Add a bone",
+    "blockhelp-mount-sketch": "Sketch a missing bone (paper + charcoal)",
+    "blockhelp-mount-take": "Take the last bone back",
+    "error-mount-unfired": "Bake the clay bone first",
+    "error-mount-species": "That bone belongs to a different skeleton",
+    "error-mount-has": "That bone is already on the mount",
+    "error-sketch-empty": "Mount some real bones first",
+    "error-sketch-complete": "Nothing is missing",
+    "error-sketch-toomany": "Too much is missing to sketch it ({0} bones). Find at least 7 first.",
+    "msg-sketched": "You sketched the missing {0}.",
+    "msg-complete": "The {0} skeleton is complete!",
+    "msg-learnedshape": "You have studied the {0} of the {1}: you can now clay form a copy of it.",
+    "prospect-help": "Hold it with paper in your other hand and right-click to sense buried skeletons.",
+    "heldhelp-prospect": "Prospect for fossils (needs paper in the other hand)",
+    "prospect-none": "You sketch the rock layers but sense no skeleton within {0} blocks.",
+    "prospect-far": "You sense old bones to the {0}, about {1} blocks away.",
+    "prospect-here": "Old bones lie right around here!",
+    "prospect-depth": "They rest at about height {0}.",
+    "dir-north": "north", "dir-northeast": "north-east", "dir-east": "east", "dir-southeast": "south-east",
+    "dir-south": "south", "dir-southwest": "south-west", "dir-west": "west", "dir-northwest": "north-west",
     "blockhelp-chisel": "Chip away rock",
     "blockhelp-crack": "Crack open",
     "heldhelp-read": "Study the schematic",
-    "error-needanvil": "Place the fossil chunk on an anvil to work it",
+    "error-needanvil": "Put it on an anvil to chisel it",
     "error-chipped": "You chipped the fossil!",
     "error-ruined": "The fossil crumbled away to dust",
     "quality-pristine": "Pristine",
@@ -424,7 +521,7 @@ json.dump({
     "modid": "theseoldbones",
     "name": "These Old Bones",
     "authors": ["Gecko"],
-    "description": "Fossil skeletons in the rock to chisel free on an anvil, rock-coloured geodes to crack open, forgotten pottery holding ancient seeds, and schematics for an amphora, an urn and a flower vase. Idea by Gecko; built with Claude (AI).",
+    "description": "Dinosaur skeletons buried in the rock to chisel free and mount, fossils from panning to prospect with, rock-coloured geodes to crack open, forgotten pottery holding ancient seeds, and schematics for an amphora, an urn and a flower vase. Idea by Gecko; built with Claude (AI).",
     "version": VERSION,
     "side": "Universal",
     "requiredOnClient": True,

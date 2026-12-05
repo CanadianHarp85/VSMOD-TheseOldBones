@@ -39,17 +39,12 @@ for i in range(4):
     x = r.randint(0, 31); d.line([(x, 0), (x + r.randint(-4, 4), 31)], fill=(190, 170, 135, 255))
 save(im, 'block', 'fossilbone.png')
 
-# Overlay on host rock: faint bone fragments, so fossil rock reads as "rock with bones in it"
-im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+# Amber
+im = noise(32, (225, 140, 30), 18, 3)
 d = ImageDraw.Draw(im)
-col = (225, 208, 170, 235); dark = (120, 100, 75, 200)
-d.line([(4, 22), (26, 10)], fill=col, width=3)               # long bone
-d.ellipse([1, 19, 7, 25], fill=col); d.ellipse([23, 7, 29, 13], fill=col)
-for i, x in enumerate([8, 13, 18]):                         # vertebrae
-    d.rectangle([x, 26, x + 3, 29], fill=col); d.point((x + 1, 27), fill=dark)
-d.arc([14, 0, 30, 14], 200, 330, fill=col, width=2)          # rib
-d.line([(6, 22), (25, 11)], fill=dark, width=1)
-save(im, 'block', 'fossilrock-overlay.png')
+for i in range(6):
+    x, y = r.randint(2, 29), r.randint(2, 29); d.point((x, y), fill=(255, 220, 120, 255))
+save(im, 'block', 'amber.png')
 
 # Geode overlay: a faint ring so you can tell it apart from a plain stone
 im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
@@ -179,6 +174,14 @@ schematic('amphora', [(16, 3), (13, 3), (13, 7), (9, 10), (9, 18), (12, 23), (16
 schematic('urn', [(16, 4), (11, 4), (11, 6), (7, 9), (7, 19), (10, 22), (12, 23), (16, 23)])
 schematic('vase', [(16, 3), (11, 3), (13, 7), (13, 12), (10, 17), (10, 22), (12, 24), (16, 24)])
 save(noise(32, (90, 60, 40), 8, 450), 'item', 'schematic-cord.png')
+im = noise(32, (222, 210, 180), 8, 460)
+d = ImageDraw.Draw(im)
+d.rectangle([0, 0, 31, 31], outline=(150, 120, 80, 255))
+ch = (40, 38, 36, 255)
+d.line([(5, 22), (12, 16), (20, 15), (27, 9)], fill=ch, width=2)
+d.ellipse([3, 20, 8, 25], outline=ch); d.ellipse([25, 6, 30, 11], outline=ch)
+for x in (9, 14, 19): d.line([(x, 17), (x - 1, 26)], fill=ch)
+save(im, 'item', 'sketch.png')
 
 # ------------------------------------------------------------------ ancient crops
 CROPS = {
@@ -248,13 +251,13 @@ def ring_layers(profile, tex, y0=0, hollow=True, prefix='l', cx=8, cz=8, layer_h
         y += layer_h
     return els
 
-# Fossil chunk (only used for the item/GUI; placed chunks render their voxels)
-shape('block/fossilchunk', {'rock': 'game:block/stone/rock/limestone1', 'bone': 'theseoldbones:block/fossilbone'}, [
-    box('base', [2, 0, 2], [14, 6, 14], '#rock'),
-    box('top', [3, 6, 3], [13, 9, 12], '#rock'),
-    box('cap', [5, 9, 4], [11, 10, 10], '#rock'),
-    box('bone', [6, 5.5, 13.6], [12, 7.5, 14.3], '#bone'),
+# Skeleton mount: a stone plinth with a wooden post
+shape('block/skeletonmount', {'plinth': 'game:block/stone/polishedrock/granite', 'wood': 'game:block/wood/debarked/oak'}, [
+    box('plinth', [0, 0, 0], [16, 3, 16], '#plinth'),
+    box('trim', [1, 3, 1], [15, 4, 15], '#plinth'),
+    box('label', [6, 3, 15], [10, 3.8, 15.6], '#wood'),
 ])
+
 # Geode: rounded stone
 shape('block/geode', {'rock': 'game:block/stone/rock/limestone1'}, [
     box('mid', [4, 1, 4], [12, 7, 12], '#rock'),
@@ -287,16 +290,6 @@ fix_up_uv('item/fossil/plate')
 
 B = '#bone'
 bones = {
-    'skull': [box('cranium', [4, 0, 5], [12, 6, 12], B), box('snout', [5, 0, 1], [11, 4, 5], B),
-              box('jaw', [5, 0, 1], [11, 1.5, 12], B), box('eyeL', [4.5, 3, 6], [5, 5, 8], '#dark'),
-              box('eyeR', [11, 3, 6], [11.5, 5, 8], '#dark'),
-              box('tooth1', [5.5, -1, 1.5], [6.5, 0, 2.5], B), box('tooth2', [9.5, -1, 1.5], [10.5, 0, 2.5], B)],
-    'vertebra': [box('body', [6, 0, 6], [10, 4, 10], B), box('spine', [7.25, 4, 7], [8.75, 9, 9], B),
-                 box('wingL', [2.5, 2, 7.25], [6, 3.5, 8.75], B), box('wingR', [10, 2, 7.25], [13.5, 3.5, 8.75], B)],
-    'rib': [box('r1', [3, 0, 2], [5, 1.5, 7], B), box('r2', [4, 0, 6.5], [6, 1.5, 11], B, rot={'y': 20}),
-            box('r3', [6, 0, 10], [8, 1.5, 14], B, rot={'y': 40})],
-    'femur': [box('shaft', [7, 0, 3], [9, 2, 13], B), box('head1', [6, 0, 1], [10, 3, 3.5], B),
-              box('head2', [6, 0, 12.5], [10, 3, 15], B), box('knob', [9, 0.5, 1], [11, 2.5, 2.5], B)],
     'tooth': [box('root', [6.5, 0, 6.5], [9.5, 3, 9.5], '#dark'), box('crown', [6.5, 3, 6.5], [9.5, 7, 9.5], B),
               box('tip', [7.25, 7, 7.25], [8.75, 10, 8.75], B), box('point', [7.6, 10, 7.6], [8.4, 11.5, 8.4], B)],
     'claw': [box('base', [6, 0, 4], [10, 3.5, 7], B), box('c2', [6.5, 0.5, 7], [9.5, 3.5, 10], B, rot={'x': -12}, origin=[8, 0.5, 7]),

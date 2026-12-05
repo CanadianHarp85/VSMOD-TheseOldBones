@@ -1,0 +1,19 @@
+{
+ "ingredientPattern": "B_B,PPP",
+ "width": 3,
+ "height": 2,
+ "ingredients": {
+  "B": {
+   "type": "item",
+   "code": "game:bone"
+  },
+  "P": {
+   "type": "block",
+   "code": "game:rockpolished-*"
+  }
+ },
+ "output": {
+  "type": "block",
+  "code": "theseoldbones:skeletonmount-north"
+ }
+}
