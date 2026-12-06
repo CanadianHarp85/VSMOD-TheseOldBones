@@ -1,6 +1,6 @@
 # These Old Bones
 
-A Vintage Story mod (1.22.x) by **SniperGecko** (CanadianHarp85), built with Claude (AI).
+A Vintage Story mod (1.22.x) by **SniperGecko**, built with Claude (AI).
 
 ## What it adds
 - **Buried dinosaur skeletons** – a large **raptor** lies buried in the rock of temperate plains, between heights 40 and 90. Its bones run through a group of *fossil-bearing rock* blocks that look like ordinary stone.
