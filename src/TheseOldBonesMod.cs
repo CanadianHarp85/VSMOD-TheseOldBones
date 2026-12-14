@@ -78,6 +78,20 @@ namespace TheseOldBones
             }
         }
 
+        public override void AssetsFinalize(ICoreAPI api)
+        {
+            var stick = api.World.GetItem(new AssetLocation("game", "stick"));
+            if (stick == null || api.World.GetItem(new AssetLocation("game", "firestarter")) is not ItemFirestarter firestarter)
+                return;
+
+            stick.StorageFlags |= EnumItemStorageFlags.Offhand;
+            var existing = stick.CollectibleBehaviors;
+            var behaviors = new CollectibleBehavior[existing.Length + 1];
+            behaviors[0] = new StickFirestarting(stick, firestarter);
+            Array.Copy(existing, 0, behaviors, 1, existing.Length);
+            stick.CollectibleBehaviors = behaviors;
+        }
+
         public override void StartServerSide(ICoreServerAPI sapi)
         {
             sapi.Event.DidBreakBlock += OnDidBreakBlock;
